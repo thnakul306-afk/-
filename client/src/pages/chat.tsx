@@ -33,7 +33,7 @@ export default function ChatPage() {
     },
     onUserJoined: (user: User, systemMessage: string) => {
       setMessages(prev => [...prev, {
-        id: `system-joined-${user.id}-${Date.now()}`,
+        id: `system-joined-${user.id}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`,
         content: systemMessage,
         type: 'system',
         userId: 'system',
@@ -44,7 +44,7 @@ export default function ChatPage() {
     },
     onUserLeft: (user: User, systemMessage: string) => {
       setMessages(prev => [...prev, {
-        id: `system-left-${user.id}-${Date.now()}`,
+        id: `system-left-${user.id}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`,
         content: systemMessage,
         type: 'system',
         userId: 'system',
